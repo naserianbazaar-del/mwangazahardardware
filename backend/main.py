@@ -37,7 +37,7 @@ SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 UPLOAD_DIRECTORY = Path(__file__).with_name("uploads")
 MAX_PRODUCT_IMAGE_BYTES = 5 * 1024 * 1024
 SUBSCRIPTION_ID = "admin"
-SUBSCRIPTION_PRICE_KES = 3_000
+SUBSCRIPTION_PRICE_KES = 3_500
 SUBSCRIPTION_AMOUNT_SUBUNITS = SUBSCRIPTION_PRICE_KES * 100
 ACCESS_TOKEN_LIFETIME = timedelta(hours=24)
 SUBSCRIPTION_TOKEN_LIFETIME = timedelta(minutes=15)
@@ -564,7 +564,7 @@ def login(credentials: LoginRequest) -> dict[str, Any] | JSONResponse:
         return JSONResponse(
             status_code=402,
             content={
-                "detail": "Complete the KSh 3,000 monthly subscription to continue",
+                "detail": "Complete the KSh 3,500 monthly subscription to continue",
                 "subscription_token": create_subscription_token(username),
             },
         )

@@ -68,7 +68,7 @@ class SubscriptionPaymentTests(unittest.TestCase):
         )
         payload = initialize.call_args.args[1]
         self.assertEqual(payload["email"], "payments@example.com")
-        self.assertEqual(payload["amount"], "300000")
+        self.assertEqual(payload["amount"], "350000")
         self.assertEqual(payload["currency"], "KES")
         self.assertEqual(
             payload["mobile_money"],
@@ -207,7 +207,7 @@ class SubscriptionPaymentTests(unittest.TestCase):
 
         with patch("backend.main.urllib.request.urlopen", side_effect=provider_error):
             with self.assertRaises(backend.HTTPException) as raised:
-                backend.paystack_request("/charge", {"amount": "300000"})
+                backend.paystack_request("/charge", {"amount": "350000"})
 
         self.assertEqual(raised.exception.status_code, 502)
         self.assertIn("M-Pesa is not enabled", raised.exception.detail)
@@ -221,7 +221,7 @@ class SubscriptionPaymentTests(unittest.TestCase):
 
         with patch("backend.main.urllib.request.urlopen", return_value=response):
             with self.assertRaises(backend.HTTPException) as raised:
-                backend.paystack_request("/charge", {"amount": "300000"})
+                backend.paystack_request("/charge", {"amount": "350000"})
 
         self.assertEqual(raised.exception.status_code, 502)
         self.assertIn("M-Pesa charge is unavailable", raised.exception.detail)
@@ -256,7 +256,7 @@ class SubscriptionPaymentTests(unittest.TestCase):
             {
                 "reference": reference,
                 "status": "success",
-                "amount": 300000,
+                "amount": 350000,
                 "currency": "KES",
             },
         )

@@ -191,7 +191,7 @@ export default function SubscribePage() {
         <div className="mb-6 rounded-xl bg-ceramic-background p-5 text-center">
           <p className="text-sm text-muted-foreground">Monthly access</p>
           <p className="mt-1 text-3xl font-bold text-ceramic-accent">
-            KSh 3,000
+            KSh 3,500
             <span className="text-base font-medium text-muted-foreground"> / month</span>
           </p>
           <p className="mt-2 text-xs text-muted-foreground">
