@@ -162,6 +162,12 @@ class SupplierPaymentCreate(BaseModel):
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    try:
+        with get_connection() as connection:
+            connection.execute(SCHEMA_PATH.read_text(encoding="utf-8"))
+            connection.commit()
+    except Exception:
+        logger.exception("Schema migration on startup failed")
     renewal_task = asyncio.create_task(run_subscription_renewal_scheduler())
     try:
         yield
